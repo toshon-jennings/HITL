@@ -69,3 +69,37 @@ An agent proposed adding a heavy logging package. The human ruled to keep depend
 To adopt this convention, copy the `HITL.md` template file at the root of this repository to your repository root. Then, add a single pointer line at the top of your agent instruction file (e.g., `AGENTS.md` or `CLAUDE.md`):
 
 > Consult `HITL.md` at the repository root for human-in-the-loop categories and historical rulings before asking questions or making out-of-scope changes.
+
+## Validation & Agent Skill
+
+### Zero-Dependency Validator
+
+Verify that your `HITL.md` follows the convention (both required sections, valid ISO dates, non-empty ruling bodies, newest-first ordering) locally or in CI:
+
+```bash
+python3 scripts/validate_hitl.py HITL.md
+
+# Machine-readable JSON output for hooks/CI
+python3 scripts/validate_hitl.py HITL.md --json
+```
+
+### Portable Agent Skill
+
+If your agent supports `SKILL.md` (Antigravity, Claude Code, Codex CLI, etc.), copy [`skills/hitl-md/SKILL.md`](skills/hitl-md/SKILL.md) into your skills directory so agents automatically consult `HITL.md` before asking repeat questions or crossing human-only boundaries.
+
+## Contributing
+
+Contributions are welcome—especially new domain examples under `examples/`, validator edge-case tests, and agent skill refinements.
+
+```bash
+# 1. Fork & branch
+git checkout -b feat/your-improvement
+
+# 2. Verify locally
+python3 -m unittest discover -s scripts -v
+python3 scripts/validate_hitl.py examples/cli-tool-example.md examples/web-app-example.md
+
+# 3. Open a Pull Request
+```
+
+See [`CONTRIBUTING.md`](CONTRIBUTING.md), [open an issue](https://github.com/toshon-jennings/HITL/issues), or [submit a pull request](https://github.com/toshon-jennings/HITL/pulls).
